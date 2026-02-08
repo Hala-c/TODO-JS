@@ -1,0 +1,109 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: linear-gradient(135deg, #1e3c72, #2a0845);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.app-container {
+  background: #0f172a;
+  width: 380px;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+  color: #e5e7eb;
+}
+
+.app-container h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #60a5fa;
+}
+
+
+.task-input {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-input input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: #1e293b;
+  color: #e5e7eb;
+}
+
+.task-input input::placeholder {
+  color: #94a3b8;
+}
+
+.task-input button {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(90deg, #3b82f6, #7c3aed);
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.task-input button:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.task-item {
+  background: #1e293b;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.task-text {
+  flex: 1;
+  font-size: 14px;
+}
+
+.task-tag {
+  background: #312e81;
+  color: #c7d2fe;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-right: 10px;
+}
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: #f87171;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.delete-btn:hover {
+  transform: scale(1.2);
+}
