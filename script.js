@@ -4,16 +4,21 @@ const addTaskBtn = document.getElementById("addTaskBtn");
 const taskList = document.getElementById("taskList");
 
 
-let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+// let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 let tagsSet = new Set();
 
 
 const taskRegex = /^[a-zA-Z0-9\s]{3,}$/;
+async function fetchTasks() {
+  const res = await fetch("http://localhost:3000/tasks");
+  const data = await res.json();
 
-
-function saveToLocalStorage() {
-  localStorage.setItem("tasks", JSON.stringify(tasks));
+  renderTasks(data);
 }
+
+// function saveToLocalStorage() {
+//   localStorage.setItem("tasks", JSON.stringify(tasks));
+// }
 
 function createTaskObject(text, tag) {
   return {
@@ -23,53 +28,47 @@ function createTaskObject(text, tag) {
   };
 }
 
-function renderTasks() {
+function renderTasks(tasks) {
   taskList.innerHTML = "";
 
   tasks.forEach(task => {
-  
     const { id, text, tag } = task;
 
     const li = document.createElement("li");
-    li.className = "task-item";
 
     li.innerHTML = `
-      <span class="task-text">${text}</span>
-      <span class="task-tag">#${tag}</span>
-      <button class="delete-btn" onclick="deleteTask(${id})">✖</button>
+      <span>${text}</span>
+      <span>#${tag}</span>
+      <button onclick="deleteTask(${id})">✖</button>
     `;
 
     taskList.appendChild(li);
   });
 }
-
-function addTask() {
+async function addTask() {
   const taskText = taskInput.value.trim();
-  const taskTag = tagInput.value.trim().toLowerCase() || "general";
+  const taskTag = tagInput.value.trim() || "general";
 
- 
   if (!taskRegex.test(taskText)) {
-    alert("Task must be at least 3 characters and contain no symbols.");
+    alert("Invalid input");
     return;
   }
 
-  const newTask = createTaskObject(taskText, taskTag);
+  await fetch("http://localhost:3000/tasks", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      text: taskText,
+      tag: taskTag
+    })
+  });
 
-  tasks.push(newTask);
-  tagsSet.add(taskTag); 
-
-  saveToLocalStorage();
-  renderTasks();
+  fetchTasks();
 
   taskInput.value = "";
   tagInput.value = "";
-}
-
-function deleteTask(taskId) {
-  tasks = tasks.filter(task => task.id !== taskId);
-
-  saveToLocalStorage();
-  renderTasks();
 }
 
 
@@ -81,4 +80,13 @@ taskInput.addEventListener("keypress", e => {
 });
 
 
-renderTasks();
+
+async function deleteTask(id) {
+  await fetch(`http://localhost:3000/tasks/${id}`, {
+    method: "DELETE"
+  });
+
+  fetchTasks();
+}
+
+ fetchTasks();
